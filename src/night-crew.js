@@ -106,7 +106,9 @@ async function runAgent2FixIssue(issue, memoryStore) {
   let fixDetails = '';
 
   try {
-    const promptCommand = `npx tirion --prompt "Fix code issue ${issue.id}: ${issue.description} in src/sample-app.js safely and correctly without breaking existing tests."`;
+  const nodeDir = path.dirname(process.execPath);
+  const npxBin = path.join(nodeDir, process.platform === 'win32' ? 'npx.cmd' : 'npx');
+  const promptCommand = `"${npxBin}" tirion --prompt "Fix code issue ${issue.id}: ${issue.description} in src/sample-app.js safely and correctly without breaking existing tests."`;
     logStep(`Executing dynamic fix command: ${promptCommand}`);
     
     try {
@@ -142,8 +144,10 @@ async function runAgent2FixIssue(issue, memoryStore) {
     fs.writeFileSync(appPath, code, 'utf8');
     fixSuccess = true;
 
-    logStep("Agent 2: Running test suite (npm test)...");
-    const testOutput = execSync('npm test', { encoding: 'utf8' });
+    logStep("Agent 2: Running test suite...");
+    const nodeDirForTest = path.dirname(process.execPath);
+    const npmBin = path.join(nodeDirForTest, process.platform === 'win32' ? 'npm.cmd' : 'npm');
+    const testOutput = execSync(`"${npmBin}" test`, { encoding: 'utf8' });
     logStep(`Test output:\n${testOutput}`);
 
   } catch (err) {
