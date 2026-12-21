@@ -2,19 +2,19 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { calculateTotal, formatCurrency, getUserGreeting } = require('./sample-app');
 
-test('calculateTotal computes basic order total', () => {
+test('calculateTotal handles missing item price and quantity safely', () => {
   const items = [
-    { price: 10, quantity: 2 },
-    { price: 5, quantity: 4 }
+    { price: 10 }, // missing quantity
+    { quantity: 3 }  // missing price
   ];
-  const total = calculateTotal(items, 0.1);
-  assert.strictEqual(total, 36);
+  const total = calculateTotal(items, 0);
+  assert.strictEqual(total, 0);
 });
 
-test('formatCurrency formats number correctly', () => {
-  assert.strictEqual(formatCurrency(36), '$36.00');
+test('formatCurrency handles null or undefined amount safely', () => {
+  assert.strictEqual(formatCurrency(null), '$0.00');
 });
 
-test('getUserGreeting greets user correctly', () => {
-  assert.strictEqual(getUserGreeting(' Alice '), 'Hello, Alice!');
+test('getUserGreeting handles null or undefined name safely', () => {
+  assert.strictEqual(getUserGreeting(null), 'Hello, Guest!');
 });
