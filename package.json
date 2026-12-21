@@ -1,0 +1,29 @@
+{
+  "name": "night-shift-crew",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test src/**/*.test.js",
+    "night": "node src/night-crew.js --mode=night",
+    "night:resume": "node src/night-crew.js --mode=resume",
+    "night:test": "node src/night-crew.js --mode=test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/karthikanandhini19-collab/night-shift-crew.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/karthikanandhini19-collab/night-shift-crew/issues"
+  },
+  "homepage": "https://github.com/karthikanandhini19-collab/night-shift-crew#readme",
+  "dependencies": {
+    "@future-agi/omega-core": "^1.9.0",
+    "@future-agi/omega-memory": "^1.9.0",
+    "@future-agi/omega-sdk": "^1.9.0"
+  }
+}
